@@ -23,7 +23,6 @@ window.MEOW_CONFIG = {
     // Nếu muốn hiển thị số cố định thì điền số, để null để tự tính theo ngày ở trên
     fixedLoveDays: 730,
     fixedCatDays: 180,
-    topVideo: "assets/video/v1.mp4",
     bottomVideo: "assets/video/v2.mp4"
   },
 

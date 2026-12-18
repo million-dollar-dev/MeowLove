@@ -255,18 +255,6 @@
   }
 
   function initChromaVideos() {
-    setupChromaVideo({
-      videoId: "heroChromaVideo",
-      canvasId: "heroChromaCanvas",
-      stageId: "heroVideoStage",
-      btnId: "heroVideoSoundBtn",
-      src: cfg.meta.topVideo || "assets/video/v1.mp4",
-      loopEnd: 6.95,
-      crop: { x: 0.0, y: 0.37, w: 0.92, h: 0.57 },
-      mutedLabel: '🔊 Bật tiếng "Well, well, well..."',
-      unmutedLabel: "🔈 Đang phát tiếng (Bấm để tắt)"
-    });
-
     const footerVid = setupChromaVideo({
       videoId: "footerChromaVideo",
       canvasId: "footerChromaCanvas",
