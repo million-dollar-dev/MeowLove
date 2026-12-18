@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Kiểm Toán 2 Năm Yêu Nhau — Ban Giám Đốc Mèo</title>
+
+  <!-- Google Fonts hỗ trợ tiếng Việt đầy đủ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800;900&family=Oswald:wght@600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lớp hiệu ứng pháo hoa / tim / mặt mèo -->
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Thanh trạng thái & âm thanh -->
+    <div class="top-bar">
+      <span class="top-bar-badge">🐾 CHUYÊN TRANG KIỂM TOÁN TÌNH YÊU v2.0</span>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔊 Âm thanh: BẬT</button>
+    </div>
+
+    <!-- ===================================================================
+         TẦNG 1: BÌA HỒ SƠ KIỂM TOÁN (HERO)
+         =================================================================== -->
+    <section id="section-hero" class="dossier-wrapper">
+      <div class="dossier-tab" id="reportCodeTab">HỒ SƠ SỐ: NT-19-12-2024</div>
+      <div class="dossier-hero">
+        <div class="secret-stamp" id="secretStamp">TÀI LIỆU MẬT – BAN GIÁM ĐỐC MÈO</div>
+
+        <div class="boss-duo-stage" id="bossDuoStage"></div>
+
+        <h1 class="hero-title" id="heroTitle">BÁO CÁO KIỂM TOÁN ĐỘC LẬP</h1>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+
+        <blockquote class="hero-quote" id="heroQuote"></blockquote>
+
+        <div class="counters-grid">
+          <div class="counter-box">
+            <div class="counter-number" id="loveDaysCount">730</div>
+            <div class="counter-label">Ngày Yêu Nhau (Con Sen)</div>
+          </div>
+          <div class="counter-box counter-box--alt">
+            <div class="counter-number" id="catDaysCount">180</div>
+            <div class="counter-label">Ngày Đón Hoàng Thượng</div>
+          </div>
+        </div>
+
+        <div class="kpi-list" id="kpiList"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 2: LƯỚI BENTO "HỒ SƠ NHÂN SỰ & MUGSHOT TỘI PHẠM"
+         =================================================================== -->
+    <section id="section-staff" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">PHẦN I • NHÂN SỰ</span>
+        <h2 class="section-title">Thẻ Căn Cước Tội Phạm & KPI Nội Bộ</h2>
+      </div>
+      <p class="section-lead">
+        Trích xuất hồ sơ lý lịch của 2 Sếp tối cao và 2 nhân sự cấp dưới trực tiếp dọn cát.
+      </p>
+      <div class="bento-grid" id="staffGrid"></div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 3: TIMELINE "18 THÁNG TIỀN SỬ" + BEFORE/AFTER + PATCH NOTES
+         =================================================================== -->
+    <section id="section-timeline" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">PHẦN II • HỒ SƠ TIỀN SỬ</span>
+        <h2 class="section-title">18 Tháng Trước Khi Có Mèo Giám Sát</h2>
+      </div>
+      <p class="section-lead">
+        Bằng chứng thu thập từ "camera chạy bằng cơm" kèm lời bình luận sắc bén từ Ban Giám Đốc.
+      </p>
+
+      <div class="timeline-track" id="timelineTrack"></div>
+
+      <!-- Before vs After Slider -->
+      <div class="neo-card" style="margin-top: 24px;">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <span class="section-tag">SO SÁNH THỰC ĐỊA</span>
+          <h3 class="section-title" style="font-size: 1.25rem;">Thanh Trượt "Before vs After"</h3>
+        </div>
+        <p class="section-lead" id="baCaption" style="margin-bottom: 12px;"></p>
+
+        <div class="ba-container" id="baContainer">
+          <img class="ba-img-after" id="baImgAfter" alt="Sau 2 năm và 2 bé mèo" />
+          <div class="ba-before-wrap" id="baBeforeWrap">
+            <img class="ba-img-before" id="baImgBefore" alt="Hồi mới quen" />
+          </div>
+          <span class="ba-label ba-label--before" id="baLabelBefore">HỒI MỚI QUEN</span>
+          <span class="ba-label ba-label--after" id="baLabelAfter">SAU 2 NĂM & 2 MÈO</span>
+          <div class="ba-handle" id="baHandle" role="slider" aria-label="Thanh kéo so sánh Before và After" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <div class="ba-knob">↔</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 4: BẢNG "KHAI SÁNG" & MÁY ĐO ĐỘ YÊU
+         =================================================================== -->
+    <section id="section-compare" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">PHẦN III • SỰ THA HÓA</span>
+        <h2 class="section-title">180 Ngày Giám Sát Thực Địa</h2>
+      </div>
+      <p class="section-lead">
+        Đối chiếu mức độ xuống cấp vị thế của hai nhân sự kể từ khi 2 Boss chính thức nhậm chức.
+      </p>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí đánh giá</th>
+              <th>18 tháng đầu (Chưa có Boss)</th>
+              <th>6 tháng gần đây (Có Boss)</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Máy đo độ yêu -->
+      <div class="neo-card" style="margin-top: 24px;">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <span class="section-tag">KIỂM TRA ĐỘ THÀNH THẬT</span>
+          <h3 class="section-title" style="font-size: 1.25rem;">Máy Đo Độ Yêu Biến Hình</h3>
+        </div>
+        <p class="section-lead" style="margin-bottom: 14px;">
+          Sau 2 năm, mức độ yêu anh của em đang ở mức nào? Kéo đầu mèo thử xem!
+        </p>
+
+        <div class="love-meter-stage" id="loveMeterStage">
+          <div class="love-meter-emoji" id="loveEmoji">😺</div>
+          <div><span class="love-meter-badge" id="loveBadge">TẠM CHẤP NHẬN</span></div>
+          <div class="love-meter-percent"><span id="lovePercent">80</span>%</div>
+          <p id="loveQuote" style="margin: 8px 0 0; font-weight: 700;"></p>
+        </div>
+
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="80"
+          id="loveSlider"
+          class="cat-range"
+          aria-label="Thanh trượt máy đo độ yêu"
+        />
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 3B: BẰNG CHỨNG VIDEO CALL HÀI HƯỚC
+         =================================================================== -->
+    <section id="section-calls" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">PHẦN III-B • CAMERA CHẠY BẰNG PIN</span>
+        <h2 class="section-title" id="callGalleryTitle">Bằng Chứng Video Call Lúc Nửa Đêm</h2>
+      </div>
+      <p class="section-lead" id="callGallerySubtitle"></p>
+
+      <div class="call-gallery-grid" id="callGalleryGrid"></div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 4B: TAROT ĐẶC QUYỀN & VÒNG QUAY TỐI NAY ĂN GÌ
+         =================================================================== -->
+    <section id="section-tarot" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">PHẦN IV • ĐẶC QUYỀN</span>
+        <h2 class="section-title">Lật Thẻ "Xin Chỉ Thị Hoàng Thượng"</h2>
+      </div>
+      <p class="section-lead">
+        Bấm chọn lật thẻ bài bên dưới để nhận đặc quyền kỷ niệm 2 năm do 2 sếp bảo kê!
+      </p>
+
+      <div class="tarot-grid" id="tarotGrid"></div>
+
+      <!-- Vòng quay Tối nay ăn gì -->
+      <div class="neo-card" style="margin-top: 24px;">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <span class="section-tag">MINIGAME GIẢI CỨU BỮA TỐI</span>
+          <h3 class="section-title" style="font-size: 1.25rem;">Vòng Quay "Tối Nay Ăn Gì?"</h3>
+        </div>
+        <p class="section-lead" style="margin-bottom: 16px;">
+          Vòng quay công bằng 100% giúp giải quyết nỗi đau muôn thuở mỗi buổi chiều tan làm.
+        </p>
+
+        <div class="wheel-layout">
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="foodWheelCanvas" width="320" height="320"></canvas>
+          </div>
+          <button id="spinWheelBtn" class="neo-btn neo-btn--yellow" type="button">
+            🎯 Quay Ngay!
+          </button>
+          <div class="wheel-result-box" id="wheelResult">
+            Bấm nút để Hoàng Thượng chọn món tối nay...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 4C: STUDIO CÀ KHỊA (3 MEME ĐỘNG TƯƠNG TÁC)
+         =================================================================== -->
+    <section id="section-meme" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">STUDIO CÀ KHỊA</span>
+        <h2 class="section-title">Sân Khấu Meme Boss Động</h2>
+      </div>
+      <p class="section-lead">
+        Bấm trực tiếp vào từng Boss bên dưới để kích hoạt chuyển động meme và âm thanh độc quyền!
+      </p>
+
+      <div class="animated-meme-grid">
+        <button id="memeUiiaCard" class="neo-card animated-meme-card" type="button">
+          <div class="animated-meme-stage" id="uiiaStage">
+            <span class="meme-float-text" id="uiiaLyric">U I I A I 🔊</span>
+            <img id="uiiaImg" src="assets/images/meme-uiia-co.png" alt="Boss Cồ meme U I I A I" />
+          </div>
+          <div class="animated-meme-title" id="uiiaTitle">Boss Cồ — Meme U I I A I</div>
+          <div class="animated-meme-hint" id="uiiaHint">Bấm vào Cồ để xoay vòng &amp; bật nhạc!</div>
+        </button>
+
+        <button id="memeLonCuMeoCard" class="neo-card animated-meme-card" type="button">
+          <div class="animated-meme-stage animated-meme-stage--ting" id="tingStage">
+            <span class="meme-float-text meme-float-text--red" id="tingLyric">QUÀ TÁAAAA!! 💥</span>
+            <img id="tingImg" src="assets/images/meme-lon-cu-meo-ting.png" alt="Boss Ting lộn cù mèo" />
+          </div>
+          <div class="animated-meme-title" id="tingTitle">Boss Ting — Lộn Cù Mèo</div>
+          <div class="animated-meme-hint" id="tingHint">Bấm vào Ting để lộn nhào &amp; hét QUÀ TÁAAAA!</div>
+        </button>
+
+        <button id="memeFartCard" class="neo-card animated-meme-card" type="button">
+          <div class="animated-meme-stage animated-meme-stage--fart" id="fartStage">
+            <span class="meme-float-text meme-float-text--green" id="fartLyric">CHUẨN BỊ RẶN... 💩</span>
+            <img id="fartImg" src="assets/images/meme-co-di-nang.jpg" alt="Boss Cồ đi nặng" />
+          </div>
+          <div class="animated-meme-title" id="fartTitle">Boss Cồ — Đang Giải Quyết Nỗi Buồn</div>
+          <div class="animated-meme-hint" id="fartHint">Bấm vào Cồ để nghe tiếng đánh rắm uy lực!</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TẦNG 5: PHÁN QUYẾT CHỐT HẠ, WHACK-A-MEME & BỨC THƯ TÌNH CẢM
+         =================================================================== -->
+    <section id="section-finale" class="section-block">
+      <div class="neo-card verdict-box">
+        <div class="approved-stamp" id="approvedStamp">ĐẠT KPI – CHO PHÉP YÊU TIẾP</div>
+        <h2 class="section-title" style="margin-bottom: 10px;">Gia Hạn Hợp Đồng Yêu Đương v2.0</h2>
+        <p id="contractQuestion" style="font-size: 1.02rem; font-weight: 700; margin: 0;"></p>
+
+        <div class="dodge-arena" id="dodgeArena">
+          <button id="btnAgree" class="neo-btn" type="button">Đồng ý luôn! 💖</button>
+          <button id="btnRefuse" class="neo-btn neo-btn--white btn-refuse" type="button">
+            Không thèm đâu 🙅‍♀️
+          </button>
+        </div>
+
+        <p id="refuseTauntText" style="min-height: 22px; margin: 10px 0 0; font-weight: 800; color: var(--stamp-red);"></p>
+      </div>
+
+      <!-- Cổng an ninh Whack-a-Meme + Câu hỏi kỷ niệm -->
+      <div id="securityGate" class="security-gate hidden">
+        <span class="section-tag">KIỂM TRA AN NINH CUỐI CÙNG</span>
+        <h3 class="section-title" style="font-size: 1.3rem; margin-top: 10px;">
+          Thử Thách 10 Giây: Bắt Mèo Thả Tim Để Mở Khóa Thư!
+        </h3>
+        <p style="margin: 6px 0 10px; font-size: 0.9rem;">
+          Bấm vào <strong>Mèo Vui (+1 YÊU)</strong> để lấy <strong>5 điểm yêu thương</strong>. Cẩn thận bấm nhầm <strong>Mèo Quạu (HỦY KÈO)</strong> bị trừ điểm nhé!
+        </p>
+
+        <div class="whack-hud">
+          <span>💖 Điểm: <strong id="whackScore">0</strong> / 5</span>
+          <span>⏱️ Thời gian: <strong id="whackTimer">10</strong>s</span>
+        </div>
+
+        <div class="whack-grid" id="whackGrid">
+          <div class="whack-box" data-idx="0"><div class="whack-cat"></div></div>
+          <div class="whack-box" data-idx="1"><div class="whack-cat"></div></div>
+          <div class="whack-box" data-idx="2"><div class="whack-cat"></div></div>
+          <div class="whack-box" data-idx="3"><div class="whack-cat"></div></div>
+          <div class="whack-box" data-idx="4"><div class="whack-cat"></div></div>
+          <div class="whack-box" data-idx="5"><div class="whack-cat"></div></div>
+        </div>
+
+        <p id="whackStatusMsg" style="font-weight: 800; color: var(--stamp-red); min-height: 24px; margin: 8px 0;"></p>
+        <button id="startWhackBtn" class="neo-btn neo-btn--yellow" type="button">
+          🎮 Bắt Đầu Thử Thách 10s
+        </button>
+
+        <div class="quiz-unlock-divider">
+          <h4 class="section-title" id="unlockQuestionTitle" style="font-size: 1.15rem; margin: 0 0 10px;">
+            Hoặc trả lời nhanh: Lần đầu đi ăn với nhau là món gì?
+          </h4>
+          <div class="quiz-unlock-row">
+            <input
+              id="unlockAnswerInput"
+              class="neo-input"
+              type="text"
+              placeholder="Nhập tên món ăn kỷ niệm..."
+              style="max-width: 260px;"
+            />
+            <button id="unlockAnswerBtn" class="neo-btn" type="button">🔓 Mở Khóa Thư</button>
+          </div>
+        </div>
+
+        <div id="unlockWarningBox" class="unlock-warning-box hidden" role="alert">
+          <div class="warning-stamp" id="warningTitle">⚠️ CẢNH CÁO TỪ BAN GIÁM ĐỐC MÈO!</div>
+          <div class="warning-photo-wrap">
+            <img id="warningCatImg" src="assets/images/boss-canh-cao.jpg" alt="Boss Cồ lườm cảnh cáo" />
+          </div>
+          <p id="warningText" class="warning-text"></p>
+        </div>
+      </div>
+
+      <!-- Bức thư tình cảm chân thành (Twist cuối trang) -->
+      <article id="loveLetterCard" class="love-letter-card hidden">
+        <h3 id="letterTitle"></h3>
+        <div class="letter-date" id="letterDate"></div>
+        <div id="letterBody"></div>
+        <div class="letter-signature" id="letterSignature"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Lightbox phóng to ảnh Video Call -->
+  <div id="callLightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-card">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Đóng ảnh">×</button>
+      <div class="lightbox-meta" id="lightboxMeta"></div>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-roast" id="lightboxRoast"></div>
+    </div>
+  </div>
+
+  <!-- Trợ lý ảo mèo nổi (Dynamic Scroll Reaction + Easter Egg) -->
+  <aside class="sticky-cat-widget" aria-live="polite">
+    <div class="sticky-bubble" id="stickyBubbleWrap">
+      <button class="sticky-bubble-close" id="stickyBubbleClose" type="button" aria-label="Ẩn bong bóng thoại">×</button>
+      <span id="stickyBubble">Bấm vào mặt tui để nghe chỉ thị!</span>
+    </div>
+    <button class="sticky-cat-btn" id="stickyCatBtn" type="button" title="Bấm vào Hoàng Thượng!">
+      <img id="stickyCatImg" src="assets/images/boss-chu-tich.png" alt="Trợ lý mèo" />
+      <span class="sticky-mood-badge" id="stickyMoodBadge">🧐</span>
+    </button>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

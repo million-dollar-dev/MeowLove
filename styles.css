@@ -1,0 +1,1967 @@
+/* ============================================================================
+   MEOW LOVE - BÁO CÁO KIỂM TOÁN ĐỘC LẬP (NEO-BRUTALISM + POLAROID)
+   ============================================================================ */
+
+:root {
+  --bg-main: #FDF8F0;
+  --bg-card: #FFFFFF;
+  --bg-soft: #F4EFE6;
+  --primary: #FF6B4A;
+  --primary-dark: #E85535;
+  --accent: #FFD166;
+  --stamp-red: #D90429;
+  --ink: #1E1E24;
+  --ink-muted: #52525B;
+  --border-w: 3px;
+  --shadow-hard: 4px 4px 0px #1E1E24;
+  --shadow-hard-lg: 6px 6px 0px #1E1E24;
+  --radius: 14px;
+  --font-display: 'Be Vietnam Pro', sans-serif;
+  --font-stamp: 'Oswald', 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-hand: 'Patrick Hand', cursive;
+}
+
+/* Tông màu lãng mạn sau khi ký hợp đồng */
+body.romantic-mode {
+  --bg-main: #FFF3EC;
+  --bg-soft: #FFE4D8;
+  --primary: #E63946;
+  --accent: #FFB703;
+  transition: background-color 0.8s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 165px;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(rgba(30, 30, 36, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.8s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+/* Top Newspaper Ticker / Sound Control */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.top-bar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.sound-toggle {
+  background: var(--accent);
+  color: var(--ink);
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease;
+}
+.sound-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Typography & Section Headings */
+.section-block {
+  margin-top: 38px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-stamp);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.section-lead {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+/* Neo-Brutalist Card & Button Helpers */
+.neo-card {
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+}
+
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #FFFFFF;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+  padding: 12px 20px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.neo-btn--yellow {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.neo-btn--white {
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   TẦNG 1: BÌA HỒ SƠ KIỂM TOÁN (HERO)
+   ============================================================================ */
+.dossier-wrapper {
+  position: relative;
+  margin-top: 24px;
+}
+
+.dossier-tab {
+  display: inline-block;
+  background: var(--accent);
+  border: var(--border-w) solid var(--ink);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 6px 18px;
+  font-family: var(--font-stamp);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-left: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.dossier-hero {
+  position: relative;
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 28px 20px 24px;
+  overflow: hidden;
+}
+
+.secret-stamp {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  border: 3px solid var(--stamp-red);
+  color: var(--stamp-red);
+  padding: 5px 12px;
+  font-family: var(--font-stamp);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(12deg);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 2px rgba(217, 4, 41, 0.15);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.boss-duo-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+
+.sticker-portrait {
+  position: relative;
+  min-width: 128px;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.sticker-portrait:first-child {
+  transform: rotate(-4deg);
+}
+.sticker-portrait:last-child {
+  transform: rotate(4deg);
+}
+.sticker-portrait:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.sticker-frame {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: #FFFFFF;
+  padding: 5px;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.sticker-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: #FDF8F0;
+  border-radius: 13px;
+}
+
+.sticker-caption {
+  display: inline-block;
+  margin-top: -10px;
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  white-space: nowrap;
+}
+
+.hero-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.5vw, 2.45rem);
+  font-weight: 900;
+  margin: 0 0 8px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 18px;
+  font-size: 1rem;
+}
+
+.hero-quote {
+  background: var(--bg-soft);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.counters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.counter-box {
+  background: var(--accent);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 12px;
+  text-align: center;
+}
+
+.counter-box--alt {
+  background: #FFE5DD;
+}
+
+.counter-number {
+  font-family: var(--font-stamp);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.counter-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+/* KPI Meters */
+.kpi-list {
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-item {
+  background: var(--bg-soft);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.kpi-score {
+  color: var(--stamp-red);
+  font-family: var(--font-stamp);
+  font-size: 1rem;
+}
+
+.kpi-bar {
+  height: 12px;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.kpi-fill {
+  height: 100%;
+  background: var(--primary);
+  border-right: 2px solid var(--ink);
+  width: 0;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpi-note {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   TẦNG 2: BENTO LƯỚI HỒ SƠ NHÂN SỰ (MUGSHOT CARDS)
+   ============================================================================ */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 540px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mugshot-card {
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease;
+}
+
+.mugshot-card:hover {
+  transform: translateY(-3px);
+}
+
+.mugshot-card--boss {
+  background: #FFFDF7;
+}
+
+.mugshot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+
+.role-pill {
+  font-family: var(--font-stamp);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.role-pill--sen {
+  background: #E2ECE9;
+}
+
+.height-tag {
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: right;
+  line-height: 1.2;
+}
+
+.mugshot-photo-box {
+  position: relative;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    #F4EFE6 0px,
+    #F4EFE6 24px,
+    rgba(30, 30, 36, 0.12) 25px
+  );
+}
+
+.mugshot-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mugshot-card--boss .mugshot-photo-box img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.crime-banner {
+  background: var(--stamp-red);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  line-height: 1.3;
+}
+
+.staff-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.staff-nick {
+  margin: -6px 0 2px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.stat-row {
+  font-size: 0.8rem;
+}
+
+.stat-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.stat-mini-bar {
+  height: 9px;
+  background: var(--bg-soft);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-mini-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.staff-verdict {
+  margin: auto 0 0;
+  padding-top: 8px;
+  border-top: 2px dashed rgba(30, 30, 36, 0.25);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   TẦNG 3: TIMELINE "21 THÁNG TIỀN SỬ" (POLAROID + ZIC-ZAC) & BEFORE/AFTER
+   ============================================================================ */
+.timeline-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 10px 0;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--ink) 0 12px,
+    transparent 12px 20px
+  );
+}
+
+@media (min-width: 640px) {
+  .timeline-track::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 54px;
+}
+
+@media (min-width: 640px) {
+  .timeline-item {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .timeline-item:nth-child(even) .timeline-polaroid-wrap {
+    order: 3;
+  }
+  .timeline-item:nth-child(even) .timeline-node {
+    order: 2;
+  }
+  .timeline-item:nth-child(even) .timeline-comment-wrap {
+    order: 1;
+  }
+}
+
+.timeline-node {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.timeline-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+@media (min-width: 640px) {
+  .timeline-node {
+    position: static;
+    margin: 0 auto;
+  }
+}
+
+.polaroid-frame {
+  position: relative;
+  background: #FFFFFF;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  padding: 12px 12px 18px;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02) !important;
+}
+
+.masking-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 82px;
+  height: 22px;
+  background: rgba(255, 209, 102, 0.78);
+  border: 1.5px dashed rgba(30, 30, 36, 0.45);
+  z-index: 3;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 2px solid var(--ink);
+}
+
+.polaroid-frame--portrait img {
+  aspect-ratio: 4 / 4.6;
+  object-position: center top;
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cat-bubble {
+  margin-top: 12px;
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 12px 14px;
+}
+
+@media (min-width: 640px) {
+  .cat-bubble {
+    margin-top: 0;
+  }
+}
+
+.cat-bubble-date {
+  font-family: var(--font-stamp);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--stamp-red);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.cat-bubble-mood {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--bg-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  margin-bottom: 6px;
+}
+
+.cat-bubble p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Patch Notes v2.0 */
+.patch-notes-box {
+  margin-top: 26px;
+  background: #1E1E24;
+  color: #FFFFFF;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 18px;
+}
+
+.patch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.25);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.patch-title {
+  font-family: var(--font-stamp);
+  font-size: 1.05rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.patch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.patch-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.patch-tag {
+  flex-shrink: 0;
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.patch-tag--fixed { background: #2EC4B6; color: #1E1E24; }
+.patch-tag--issue { background: var(--accent); color: #1E1E24; }
+
+/* Before vs After Slider */
+.ba-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  background: #FFFFFF;
+}
+
+.ba-img-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-before-wrap {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 3px solid var(--ink);
+}
+
+.ba-img-before {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.ba-label {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  font-family: var(--font-stamp);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  z-index: 3;
+}
+
+.ba-label--before {
+  left: 12px;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.ba-label--after {
+  right: 12px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+.ba-knob {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+/* ============================================================================
+   TẦNG 4: BẢNG SO SÁNH + MÁY ĐO ĐỘ YÊU + TAROT + VÒNG QUAY + CHẾ MEME
+   ============================================================================ */
+.compare-table-wrap {
+  overflow-x: auto;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  background: #FFFFFF;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table th:last-child,
+.compare-table td:last-child {
+  border-right: none;
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table thead th {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.compare-table thead th:nth-child(2) {
+  background: #F4EFE6;
+  color: var(--ink);
+}
+
+.compare-table thead th:nth-child(3) {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.compare-criteria {
+  font-weight: 800;
+  background: #FAFAFA;
+}
+
+/* Love Meter Slider */
+.love-meter-stage {
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  margin-bottom: 18px;
+}
+
+.love-meter-emoji {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.love-meter-photo {
+  width: 108px;
+  height: 108px;
+  border-radius: 16px;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  object-fit: contain;
+  object-position: center bottom;
+  background: #FDF8F0;
+}
+
+.love-meter-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-stamp);
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.love-meter-percent {
+  font-family: var(--font-stamp);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--stamp-red);
+}
+
+.cat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: var(--bg-soft);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  cursor: grab;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='20'%3E🐱%3C/text%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Tarot Cards 3D Flip */
+.tarot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 560px) {
+  .tarot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarot-slot {
+  perspective: 900px;
+  height: 290px;
+  cursor: pointer;
+}
+
+.tarot-cat-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+}
+
+.tarot-cat-photo {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  object-fit: cover;
+  background: #FDF8F0;
+}
+
+.tarot-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-slot.is-flipped .tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.tarot-back {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent),
+    var(--accent) 12px,
+    #FFE08A 12px,
+    #FFE08A 24px
+  );
+}
+
+.tarot-back-inner {
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 14px 10px;
+  width: 100%;
+}
+
+.tarot-front {
+  background: #FFFFFF;
+  transform: rotateY(180deg);
+  justify-content: space-between;
+}
+
+.tarot-front h4 {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--stamp-red);
+}
+
+.tarot-front p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Food Wheel */
+.wheel-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wheel-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 26px solid var(--stamp-red);
+  filter: drop-shadow(0 3px 0 var(--ink));
+  z-index: 4;
+}
+
+#foodWheelCanvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.18, 1);
+}
+
+.wheel-result-box {
+  min-height: 46px;
+  padding: 10px 16px;
+  background: var(--bg-soft);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 800;
+  text-align: center;
+  width: 100%;
+}
+
+/* Animated Meme Cards (U I I A I & Lộn Cù Mèo) */
+.animated-meme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .animated-meme-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+}
+
+.animated-meme-card {
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.animated-meme-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.animated-meme-stage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: radial-gradient(circle at center, #FFF9EB 0%, #FFD166 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 700px;
+}
+
+.animated-meme-stage--ting {
+  background: radial-gradient(circle at center, #FFF0F3 0%, #FFE5DD 100%);
+}
+
+.animated-meme-stage img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.meme-float-text {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: #1E1E24;
+  color: #FFD166;
+  font-family: var(--font-stamp);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  z-index: 3;
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.meme-float-text--red {
+  background: var(--stamp-red);
+  color: #FFFFFF;
+}
+
+.meme-float-text--green {
+  background: #2D6A4F;
+  color: #D8F3DC;
+}
+
+.animated-meme-stage--fart {
+  background: #F4EFE6;
+}
+
+.animated-meme-stage--fart img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.animated-meme-stage--fart.is-fart-playing {
+  box-shadow: inset 0 0 28px rgba(132, 204, 22, 0.75);
+}
+
+.animated-meme-stage--fart.is-fart-playing .meme-float-text {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.16);
+}
+
+.animated-meme-stage--fart.is-fart-playing img {
+  animation: fartStrain 0.14s linear infinite;
+}
+
+@keyframes fartStrain {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-3px, 2px) scale(1.03, 0.97); }
+  50% { transform: translate(3px, -1px) scale(0.98, 1.03); }
+  75% { transform: translate(-2px, -2px) scale(1.02, 0.98); }
+}
+
+.animated-meme-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.animated-meme-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Active U I I A I spin + disco strobe */
+.animated-meme-stage.is-uiia-playing {
+  animation: uiiaDisco 0.4s steps(2, end) infinite;
+}
+
+.animated-meme-stage.is-uiia-playing .meme-float-text {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.16);
+}
+
+.animated-meme-stage.is-uiia-playing img {
+  animation: uiiaCatSpin 0.9s linear infinite;
+}
+
+@keyframes uiiaDisco {
+  0%   { background: radial-gradient(circle, #FFD166, #FF6B4A); }
+  25%  { background: radial-gradient(circle, #A8F9FF, #2EC4B6); }
+  50%  { background: radial-gradient(circle, #FFC8DD, #FF4D6D); }
+  75%  { background: radial-gradient(circle, #E2FF9E, #FFD166); }
+  100% { background: radial-gradient(circle, #FFD166, #FF6B4A); }
+}
+
+@keyframes uiiaCatSpin {
+  0%   { transform: rotateY(0deg) scale(1); filter: blur(0px); }
+  15%  { transform: rotateY(220deg) scale(1.06) rotateZ(-4deg); filter: blur(1px); }
+  35%  { transform: rotateY(540deg) scale(1.1) rotateZ(4deg); filter: blur(1.5px); }
+  55%  { transform: rotateY(720deg) scale(1); filter: blur(0px); }
+  70%  { transform: rotateY(960deg) scale(1.08) rotateZ(-5deg); filter: blur(1.2px); }
+  100% { transform: rotateY(1440deg) scale(1); filter: blur(0px); }
+}
+
+/* Active Lộn Cù Mèo somersault + explosion shake */
+.animated-meme-stage.is-ting-playing {
+  animation: tingShake 0.25s linear infinite;
+  background: radial-gradient(circle, #FFD166 0%, #FF6B4A 100%);
+}
+
+.animated-meme-stage.is-ting-playing .meme-float-text {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.22) rotate(-4deg);
+}
+
+.animated-meme-stage.is-ting-playing img {
+  animation: lonCuMeoTumble 1.45s cubic-bezier(0.35, 0.05, 0.35, 0.95) infinite;
+}
+
+@keyframes tingShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+}
+
+@keyframes lonCuMeoTumble {
+  0%   { transform: translate(0, 12px) rotate(0deg) scale(0.95); }
+  20%  { transform: translate(-38px, -28px) rotate(320deg) scale(1.12); }
+  45%  { transform: translate(34px, -36px) rotate(720deg) scale(1.16); }
+  70%  { transform: translate(-24px, 6px) rotate(1080deg) scale(1.08); }
+  90%  { transform: translate(18px, -14px) rotate(1350deg) scale(1.05); }
+  100% { transform: translate(0, 12px) rotate(1440deg) scale(0.95); }
+}
+
+/* Mini Meme Generator */
+.meme-builder {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .meme-builder {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.meme-canvas-wrap {
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+#memeCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.meme-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  background: var(--bg-soft);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.chip-btn.active {
+  background: var(--accent);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.neo-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+/* ============================================================================
+   PHẦN III-B: BẰNG CHỨNG VIDEO CALL & LIGHTBOX
+   ============================================================================ */
+.call-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 580px) {
+  .call-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+.call-card {
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.call-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.call-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.call-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #1E1E24;
+  color: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.call-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF3B30;
+  animation: pulseRec 1.2s infinite;
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.call-tag {
+  background: var(--accent);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: var(--font-stamp);
+  font-size: 0.7rem;
+}
+
+.call-photo-frame {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 9 / 18;
+  background: #1E1E24;
+  position: relative;
+}
+
+.call-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.call-caption {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.call-roast {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--stamp-red);
+  background: var(--bg-soft);
+  border-left: 3px solid var(--stamp-red);
+  padding: 6px 8px;
+  border-radius: 0 6px 6px 0;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 36, 0.85);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lightbox-card {
+  position: relative;
+  background-color: #FFFFFF;
+  opacity: 1;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px #1E1E24;
+  max-width: 440px;
+  width: 100%;
+  padding: 18px;
+  animation: popIn 0.25s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-meta {
+  font-family: var(--font-stamp);
+  font-size: 0.85rem;
+  color: var(--stamp-red);
+  margin-bottom: 10px;
+}
+
+.lightbox-card img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #1E1E24;
+}
+
+.lightbox-caption {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  margin-top: 10px;
+}
+
+.lightbox-roast {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   TẦNG 5: PHÁN QUYẾT CHỐT HẠ, WHACK-A-MEME & THƯ TÌNH
+   ============================================================================ */
+.verdict-box {
+  text-align: center;
+  position: relative;
+}
+
+.approved-stamp {
+  display: inline-block;
+  border: 4px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-family: var(--font-stamp);
+  font-size: clamp(1.1rem, 4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 8px 18px;
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.dodge-arena {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--bg-soft);
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#btnAgree {
+  position: relative;
+  z-index: 3;
+}
+
+.btn-refuse {
+  position: relative;
+  z-index: 2;
+  transition: left 0.16s ease, top 0.16s ease, transform 0.16s ease;
+}
+
+/* Whack-a-Meme Security Gate */
+.security-gate {
+  margin-top: 20px;
+  background: #FFF9EB;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  text-align: center;
+}
+
+.whack-hud {
+  display: flex;
+  justify-content: space-around;
+  background: var(--ink);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.whack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 360px;
+  margin: 0 auto 14px;
+}
+
+.whack-box {
+  height: 92px;
+  background: #D4A373;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.14);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.whack-cat {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transform: translateY(105%);
+  transition: transform 0.16s ease;
+  user-select: none;
+}
+
+.whack-box.up .whack-cat {
+  transform: translateY(0%);
+}
+
+.whack-tag {
+  font-size: 0.65rem;
+  font-weight: 900;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.whack-cat-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  object-fit: cover;
+  background: #FDF8F0;
+  margin-bottom: 2px;
+}
+
+.quiz-unlock-divider {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(30, 30, 36, 0.28);
+}
+
+.quiz-unlock-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.unlock-warning-box {
+  margin-top: 18px;
+  background: #FFF0F3;
+  border: 3px solid var(--stamp-red);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px var(--stamp-red);
+  padding: 16px;
+  animation: popIn 0.3s ease;
+}
+
+.warning-stamp {
+  display: inline-block;
+  background: var(--stamp-red);
+  color: #FFFFFF;
+  font-family: var(--font-stamp);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  margin-bottom: 12px;
+}
+
+.warning-photo-wrap {
+  max-width: 250px;
+  margin: 0 auto 12px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.warning-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.warning-text {
+  margin: 0;
+  font-weight: 800;
+  color: var(--stamp-red);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Final Love Letter */
+.love-letter-card {
+  margin-top: 24px;
+  background: #FFFDF9;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hard-lg);
+  padding: 28px 22px;
+  position: relative;
+  animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.love-letter-card h3 {
+  font-family: var(--font-display);
+  color: #D90429;
+  margin-top: 0;
+  font-size: 1.45rem;
+}
+
+.letter-date {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.letter-signature {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  text-align: right;
+  margin-top: 18px;
+  color: var(--ink);
+  white-space: pre-line;
+  line-height: 1.35;
+}
+
+/* Sticky Floating Cat Assistant */
+.sticky-cat-widget {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 240px;
+}
+
+.sticky-bubble {
+  background: #FFFFFF;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 8px 26px 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  position: relative;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sticky-bubble-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.sticky-bubble-close:hover {
+  color: var(--stamp-red);
+}
+
+.sticky-cat-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  background: var(--accent);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.16s ease;
+}
+
+.sticky-cat-btn:hover {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.sticky-cat-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.sticky-mood-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Confetti & Floating Particles */
+#confettiLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -30px;
+  font-size: 1.4rem;
+  animation: confettiFall 2.8s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes shakeScreen {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-0.5deg); }
+  40% { transform: translateX(8px) rotate(0.5deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.is-shaking {
+  animation: shakeScreen 0.36s ease;
+}
+
+.hidden {
+  display: none !important;
+}
