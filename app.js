@@ -150,48 +150,62 @@
       visObs.observe(stage);
     }
 
+    function drawCurrentFrame() {
+      if (video.readyState < 2) return;
+      const vw = video.videoWidth || 320;
+      const vh = video.videoHeight || 568;
+      const sx = Math.floor(vw * opts.crop.x);
+      const sy = Math.floor(vh * opts.crop.y);
+      const sw = Math.floor(vw * opts.crop.w);
+      const sh = Math.floor(vh * opts.crop.h);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+      if (!taintedFallback) {
+        try {
+          const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = frame.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const maxRB = r > b ? r : b;
+            if (g > 95 && g - maxRB > 36) {
+              const diff = g - maxRB;
+              if (diff > 74) {
+                data[i + 3] = 0;
+              } else {
+                data[i + 3] = Math.round(255 * (1 - (diff - 36) / 38));
+                data[i + 1] = maxRB;
+              }
+            }
+          }
+          ctx.putImageData(frame, 0, 0);
+        } catch (err) {
+          taintedFallback = true;
+        }
+      }
+    }
+
     function renderLoop() {
       if (isVisible && !video.paused && !video.ended && video.readyState >= 2) {
         if (video.currentTime >= opts.loopEnd) {
           video.currentTime = 0;
         }
-        const vw = video.videoWidth || 320;
-        const vh = video.videoHeight || 568;
-        const sx = Math.floor(vw * opts.crop.x);
-        const sy = Math.floor(vh * opts.crop.y);
-        const sw = Math.floor(vw * opts.crop.w);
-        const sh = Math.floor(vh * opts.crop.h);
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-
-        if (!taintedFallback) {
-          try {
-            const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const data = frame.data;
-            for (let i = 0; i < data.length; i += 4) {
-              const r = data[i];
-              const g = data[i + 1];
-              const b = data[i + 2];
-              const maxRB = r > b ? r : b;
-              if (g > 95 && g - maxRB > 36) {
-                const diff = g - maxRB;
-                if (diff > 74) {
-                  data[i + 3] = 0;
-                } else {
-                  data[i + 3] = Math.round(255 * (1 - (diff - 36) / 38));
-                  data[i + 1] = maxRB;
-                }
-              }
-            }
-            ctx.putImageData(frame, 0, 0);
-          } catch (err) {
-            taintedFallback = true;
-          }
-        }
+        drawCurrentFrame();
       }
       requestAnimationFrame(renderLoop);
     }
+
+    video.addEventListener("loadeddata", () => {
+      drawCurrentFrame();
+      if (video.paused) video.play().catch(() => {});
+    });
+
+    video.addEventListener("canplay", () => {
+      if (video.paused) video.play().catch(() => {});
+    });
 
     video.addEventListener("timeupdate", () => {
       if (video.currentTime >= opts.loopEnd) {
