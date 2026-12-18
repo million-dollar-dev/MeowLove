@@ -91,7 +91,17 @@
   soundToggleBtn.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     soundToggleBtn.textContent = soundEnabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
-    if (soundEnabled) playMeowSound();
+    if (!soundEnabled) {
+      document.querySelectorAll(".chroma-hidden-video").forEach((v) => {
+        v.muted = true;
+      });
+      document.querySelectorAll(".chroma-sound-btn").forEach((b) => {
+        b.classList.remove("is-unmuted");
+        if (b.dataset.mutedLabel) b.textContent = b.dataset.mutedLabel;
+      });
+    } else {
+      playMeowSound();
+    }
   });
 
   // ==========================================================================
@@ -108,6 +118,160 @@
       el.style.animationDelay = `${Math.random() * 0.4}s`;
       layer.appendChild(el);
       setTimeout(() => el.remove(), 4000);
+    }
+  }
+
+  // ==========================================================================
+  // 2B. VIDEO PHÔNG XANH CHROMA-KEY ĐẦU & CUỐI TRANG (KÈM NHẠC)
+  // ==========================================================================
+  let unmuteBottomVideoFn = null;
+
+  function setupChromaVideo(opts) {
+    const video = document.getElementById(opts.videoId);
+    const canvas = document.getElementById(opts.canvasId);
+    const stage = document.getElementById(opts.stageId);
+    const btn = document.getElementById(opts.btnId);
+    if (!video || !canvas || !stage || !btn) return null;
+
+    if (opts.src) video.src = opts.src;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    let taintedFallback = false;
+    let isVisible = true;
+
+    if ("IntersectionObserver" in window) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            isVisible = e.isIntersecting;
+          });
+        },
+        { threshold: 0.05 }
+      );
+      visObs.observe(stage);
+    }
+
+    function renderLoop() {
+      if (isVisible && !video.paused && !video.ended && video.readyState >= 2) {
+        if (video.currentTime >= opts.loopEnd) {
+          video.currentTime = 0;
+        }
+        const vw = video.videoWidth || 320;
+        const vh = video.videoHeight || 568;
+        const sx = Math.floor(vw * opts.crop.x);
+        const sy = Math.floor(vh * opts.crop.y);
+        const sw = Math.floor(vw * opts.crop.w);
+        const sh = Math.floor(vh * opts.crop.h);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+        if (!taintedFallback) {
+          try {
+            const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = frame.data;
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const maxRB = r > b ? r : b;
+              if (g > 95 && g - maxRB > 36) {
+                const diff = g - maxRB;
+                if (diff > 74) {
+                  data[i + 3] = 0;
+                } else {
+                  data[i + 3] = Math.round(255 * (1 - (diff - 36) / 38));
+                  data[i + 1] = maxRB;
+                }
+              }
+            }
+            ctx.putImageData(frame, 0, 0);
+          } catch (err) {
+            taintedFallback = true;
+          }
+        }
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= opts.loopEnd) {
+        video.currentTime = 0;
+        if (video.paused) video.play().catch(() => {});
+      }
+    });
+
+    function setUnmuted(on) {
+      if (on && !soundEnabled) {
+        soundEnabled = true;
+        soundToggleBtn.textContent = "🔊 Âm thanh: BẬT";
+      }
+      if (on) {
+        document.querySelectorAll(".chroma-hidden-video").forEach((v) => {
+          if (v !== video) v.muted = true;
+        });
+        document.querySelectorAll(".chroma-sound-btn").forEach((b) => {
+          if (b !== btn) {
+            b.classList.remove("is-unmuted");
+            if (b.dataset.mutedLabel) b.textContent = b.dataset.mutedLabel;
+          }
+        });
+        video.muted = false;
+        video.volume = 0.85;
+        video.play().catch(() => {});
+        btn.classList.add("is-unmuted");
+        btn.textContent = opts.unmutedLabel;
+      } else {
+        video.muted = true;
+        btn.classList.remove("is-unmuted");
+        btn.textContent = opts.mutedLabel;
+      }
+    }
+
+    btn.dataset.mutedLabel = opts.mutedLabel;
+
+    stage.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setUnmuted(video.muted);
+    });
+
+    video.play().catch(() => {});
+    requestAnimationFrame(renderLoop);
+
+    return { setUnmuted, video };
+  }
+
+  function initChromaVideos() {
+    setupChromaVideo({
+      videoId: "heroChromaVideo",
+      canvasId: "heroChromaCanvas",
+      stageId: "heroVideoStage",
+      btnId: "heroVideoSoundBtn",
+      src: cfg.meta.topVideo || "assets/video/v1.mp4",
+      loopEnd: 6.95,
+      crop: { x: 0.0, y: 0.37, w: 0.92, h: 0.57 },
+      mutedLabel: '🔊 Bật tiếng "Well, well, well..."',
+      unmutedLabel: "🔈 Đang phát tiếng (Bấm để tắt)"
+    });
+
+    const footerVid = setupChromaVideo({
+      videoId: "footerChromaVideo",
+      canvasId: "footerChromaCanvas",
+      stageId: "footerVideoStage",
+      btnId: "footerVideoSoundBtn",
+      src: cfg.meta.bottomVideo || "assets/video/v2.mp4",
+      loopEnd: 7.1,
+      crop: { x: 0.02, y: 0.14, w: 0.96, h: 0.65 },
+      mutedLabel: "🔊 Bật Nhạc Quẩy Mừng 2 Năm!",
+      unmutedLabel: "🎵 Đang phát nhạc Cồ & Ting (Bấm tắt)"
+    });
+
+    if (footerVid) {
+      unmuteBottomVideoFn = () => {
+        if (soundEnabled) {
+          footerVid.video.currentTime = 0;
+          footerVid.setUnmuted(true);
+        }
+      };
     }
   }
 
@@ -1068,6 +1232,7 @@
       letterCard.classList.remove("hidden");
       playCelebrateSound();
       spawnConfetti(45, ["❤️", "💖", "🐾", "✨", "🥰", "🍜"]);
+      if (unmuteBottomVideoFn) unmuteBottomVideoFn();
       letterCard.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
@@ -1291,6 +1456,7 @@
   // KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
   // ==========================================================================
   renderHero();
+  initChromaVideos();
   renderStaff();
   renderTimelineAndPatch();
   initBeforeAfterSlider();
