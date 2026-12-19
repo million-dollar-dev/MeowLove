@@ -1612,6 +1612,70 @@ img {
 }
 
 /* ============================================================================
+   PHẦN III-C: KỶ NIỆM PHOTOBOOTH ĐÔI
+   ============================================================================ */
+.couple-photo-card {
+  position: relative;
+  max-width: 500px;
+  margin: 14px auto 0;
+  padding: 20px 16px 18px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.couple-photo-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.couple-photo-stamp {
+  display: inline-block;
+  border: 2.5px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-family: var(--font-stamp);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.couple-photo-frame {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FDF8F0;
+}
+
+.couple-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.couple-photo-caption {
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+  text-align: center;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+.couple-photo-roast {
+  margin-top: 10px;
+  background: var(--bg-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  padding: 9px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
    TẦNG 5: PHÁN QUYẾT CHỐT HẠ, WHACK-A-MEME & THƯ TÌNH
    ============================================================================ */
 .verdict-box {

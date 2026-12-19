@@ -616,6 +616,51 @@
   }
 
   // ==========================================================================
+  // 6C. KỶ NIỆM PHOTOBOOTH ĐÔI (BẤM PHÓNG TO)
+  // ==========================================================================
+  function renderCouplePhoto() {
+    const data = cfg.couplePhotoHighlight;
+    if (!data) return;
+
+    document.getElementById("couplePhotoTag").textContent = data.tag;
+    document.getElementById("couplePhotoTitle").textContent = data.title;
+    document.getElementById("couplePhotoSubtitle").textContent = data.subtitle;
+    document.getElementById("couplePhotoStamp").textContent = data.stamp;
+    const img = document.getElementById("couplePhotoImg");
+    img.src = data.photo;
+    document.getElementById("couplePhotoCaption").textContent = data.caption;
+    document.getElementById("couplePhotoRoast").textContent = data.catRoast;
+
+    const card = document.getElementById("couplePhotoCard");
+    const lightbox = document.getElementById("callLightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbMeta = document.getElementById("lightboxMeta");
+    const lbCaption = document.getElementById("lightboxCaption");
+    const lbRoast = document.getElementById("lightboxRoast");
+
+    function openCoupleLightbox() {
+      playMeowSound();
+      lbImg.src = data.photo;
+      lbImg.alt = data.caption;
+      lbMeta.classList.remove("hidden");
+      lbCaption.classList.remove("hidden");
+      lbRoast.classList.remove("hidden");
+      lbMeta.textContent = `📸 ${data.stamp}`;
+      lbCaption.textContent = data.caption;
+      lbRoast.textContent = data.catRoast;
+      lightbox.classList.remove("hidden");
+    }
+
+    card.addEventListener("click", openCoupleLightbox);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCoupleLightbox();
+      }
+    });
+  }
+
+  // ==========================================================================
   // 7. TAROT ĐẶC QUYỀN & VÒNG QUAY "TỐI NAY ĂN GÌ?" (RIGGED)
   // ==========================================================================
   function renderTarotCards() {
@@ -1465,6 +1510,7 @@
   renderComparison();
   initLoveMeter();
   renderVideoCallGallery();
+  renderCouplePhoto();
   renderTarotCards();
   initFoodWheel();
   initAnimatedMemes();

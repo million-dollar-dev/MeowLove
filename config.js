@@ -239,6 +239,19 @@ window.MEOW_CONFIG = {
     ]
   },
 
+  // 7C. KỶ NIỆM PHOTOBOOTH ĐÔI (ẢNH 2 ĐỨA)
+  couplePhotoHighlight: {
+    tag: "PHẦN III-C • KỶ NIỆM PHOTO TIME",
+    title: "Bằng Chứng Photobooth: Đôi Trẻ Tự Sướng",
+    subtitle:
+      "Lục lại hồ sơ mật tìm thấy bộ ảnh 4 khung chụp góc 0.5 từ trên cao (bấm vào ảnh để phóng to).",
+    stamp: "06/05/2025 • THỦ ĐỨC",
+    photo: "assets/images/couple-photobooth.jpg",
+    caption: "Happy Birthday — 4 kiểu tạo dáng đủ từ dễ thương tới hôn má 😘",
+    catRoast:
+      "Ban Giám Đốc phê bình: Góc máy từ trên trần nhà mà hai con sen vẫn tranh thủ thơm má nhau được, chấm 10/10 độ sến!"
+  },
+
   // 8. MÁY ĐO ĐỘ YÊU (INTERACTIVE SLIDER 0-100%)
   loveMeterLevels: [
     {
@@ -384,6 +397,11 @@ window.MEOW_CONFIG = {
         emoji: "📹",
         avatar: "assets/images/cat-bat-ngo.jpg",
         text: "Chụp màn hình dìm hàng nhau không trượt phát nào luôn!"
+      },
+      "section-couple-photo": {
+        emoji: "📸",
+        avatar: "assets/images/cat-vui.jpg",
+        text: "Góc máy 0.5 từ trên trần nhà nhìn hai con sen cưng xỉu luôn á!"
       },
       "section-tarot": {
         emoji: "🔮",
